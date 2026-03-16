@@ -1,0 +1,65 @@
+# --- General Settings ---
+project_name: "mobilenet_crop_tests"
+run_name_base: "reg_multi_v3small"
+data_dir: "/home/priubrogent/synthetic_specimen"
+csv_file: "/home/priubrogent/APPROACH_2/dataset_files_info.csv"
+num_workers: 4
+
+# --- WandB Settings ---
+wandb:
+  enabled: true
+
+# --- Model Settings ---
+model:
+  name: "MultiTaskMobileNetV3"
+  output_type: "regressor"
+  pretrained: true
+  input_size: 224
+  num_classes:
+    blur: 4
+    noise: 4
+    exposure: 5
+
+# --- Dataset Settings ---
+dataset:
+  label_maps:
+    blur:
+      'no_blurriness': 1
+      'low_blurriness': 2
+      'medium_blurriness': 3
+      'high_blurriness': 4
+    noise:
+      'no_noise': 1
+      'low_noise': 2
+      'medium_noise': 3
+      'high_noise': 4
+    exposure:
+      'extreme_underexposure': 1
+      'underexposure': 2
+      'good_exposure': 3
+      'overexposure': 4
+      'extreme_overexposure': 5
+
+# --- Training Settings ---
+training:
+  mode: "multi_task"
+  task_name: "all" # Ignored in multi_task mode
+  epochs: 50
+  batch_size: 32
+  optimizer: "Adam"
+  lr: 0.001
+  loss_weights:
+    blur: 1.0
+    noise: 1.0
+    exposure: 1.0
+  scheduler:
+    step_size: 5
+    gamma: 0.1
+  train_split_ratio: 0.8
+  custom_split: true
+  transforms:
+    center_crop: false
+  progressive_freeze:
+    enabled: false
+    unfreeze_epoch: 5
+    lr_finetune: 0.0001
