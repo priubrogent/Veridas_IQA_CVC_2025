@@ -1,0 +1,43 @@
+data:
+  image_dir: ./blurriness
+  # New fields for CSV-based filtering
+  dataset_info: ./dataset_files_info.csv # Path to the metadata CSV
+  origin: augmentation # Filter criterion: 'original', 'augmentation', or null to use all
+
+  categories:
+    - 'no_blurriness'
+    - 'low_blurriness'
+    - 'medium_blurriness'
+    - 'high_blurriness'
+  cache_dir: ./.cache
+  config: ds4_rad5
+
+# --- Feature Engineering ---
+features:
+  descriptor: entropy
+  bins: 100
+  canny_th1: 10
+  canny_th2: 40
+
+# --- Model & Training ---
+model:
+  type: svm
+  mode: classifier
+  log_transform: false
+  test_size: 0.3
+  random_state: 42
+
+# --- Output & Export ---
+output:
+  dir: 'plots'
+  export_plots: true
+  export_excel: true
+  excel_path: ./test.xlsx
+
+# --- Weights & Biases Logging ---
+wandb:
+  use_wandb: true
+  project: veridas
+  entity: polriubro7
+  run_name: classifier_all_images
+  jpeg_quality: 50

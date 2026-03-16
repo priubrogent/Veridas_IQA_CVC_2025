@@ -1,0 +1,53 @@
+data:
+  image_dir: ./blurriness
+  # New fields for CSV-based filtering
+  dataset_info: ./dataset_files_info.csv # Path to the metadata CSV
+  origin: null # Filter criterion: 'original', 'augmentation', or null to use all
+
+  categories:
+    - 'no_blurriness'
+    - 'low_blurriness'
+    - 'medium_blurriness'
+    - 'high_blurriness'
+  cache_dir: ./.cache
+  config: ds4_rad5
+
+# --- Feature Engineering ---
+features:
+  descriptor: entropy
+  bins: 500
+  canny_th1: 10
+  canny_th2: 40
+  downsample_for_fft: 4
+  fft_mask: true
+
+# --- Model & Training ---
+model:
+  type: xgb
+  mode: classifier
+  log_transform: false
+  test_size: 0.3
+  random_state: 42
+  cross_validation:
+    enabled: true
+    n_splits: 5
+  new_cost: false
+# --- Output & Export ---
+output:
+  dir: 'plots'
+  export_plots: true
+  export_excel: true
+  excel_path: ./test.xlsx
+
+# --- Weights & Biases Logging ---
+wandb:
+  use_wandb: true
+  project: veridas
+  entity: polriubro7
+  run_name: xgboost_fft_500
+  jpeg_quality: 50
+
+crop:
+  enabled: true
+  x_crop_pixels: 250
+  y_crop_pixels: 250
